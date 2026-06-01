@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "leo-network-simulator"
+version = "0.1.0"
+description = "Dynamic LEO Satellite Network Routing Simulator inspired by Starlink"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.29.0",
+    "numpy>=1.26.0",
+    "networkx>=3.3",
+    "skyfield>=1.49",
+    "sgp4>=2.23",
+    "scipy>=1.13.0",
+    "pydantic>=2.7.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "rich>=13.7.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
